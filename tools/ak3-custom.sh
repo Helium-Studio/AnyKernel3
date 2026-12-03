@@ -6,6 +6,14 @@ merge_dtb() {
   rm -f $AKHOME/Image.gz $AKHOME/dtb;
 }
 
+patch_custom_cmdline() {
+  patch_cmdline "erofs.reserved_pages" "erofs.reserved_pages=64";
+}
+
+patch_prop() {
+  setprop persist.sys.stability.SmartCacheEnable false;
+}
+
 clean_cache() {
   ui_print " " "Installation done. Cleaning cache...";
   rm -rf /cache/*;

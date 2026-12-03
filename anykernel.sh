@@ -27,12 +27,17 @@ merge_dtb;
 
 # boot install
 split_boot;
+patch_custom_cmdline;
 flash_boot;
 ## end boot install
 
 # dtbo install
 flash_generic dtbo;
 ## end dtbo install
+
+# prop patch
+patch_prop;
+## end prop patch
 
 # cache clean
 clean_cache;
